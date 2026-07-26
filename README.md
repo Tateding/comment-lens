@@ -95,6 +95,11 @@ Issues and PRs welcome. If you're adding a new harmful-content category or adjus
 one's boundary line, update [docs/07](docs/07-harmful-content-taxonomy.md) and
 `extension/src/core/taxonomy.js` together — they're meant to stay in lockstep.
 
+## Privacy
+
+[PRIVACY.md](PRIVACY.md) — short version: the developer collects nothing; comment text goes
+only to the AI model API you configure yourself.
+
 ## License
 
 [MIT](LICENSE)
