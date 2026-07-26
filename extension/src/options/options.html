@@ -1,0 +1,85 @@
+<meta charset="utf-8">
+<title>CommentLens 设置</title>
+<style>
+  body { font: 14px/1.7 -apple-system, "Segoe UI", "PingFang SC", sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #1b1b1b; }
+  @media (prefers-color-scheme: dark) { body { background: #1e1f22; color: #ececec; } input, select { background: #2a2b2f; color: #ececec; border-color: #45464a; } }
+  h1 { font-size: 20px; }
+  label { display: block; margin: 16px 0 4px; font-weight: 600; }
+  input, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+  .hint { color: #777; font-size: 12px; margin-top: 4px; }
+  button { margin-top: 20px; padding: 9px 18px; border: none; border-radius: 7px; background: #2f6fd0; color: #fff; font: inherit; cursor: pointer; }
+  .box { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-top: 20px; font-size: 13px; }
+  @media (prefers-color-scheme: dark) { .box { border-color: #45464a; } }
+</style>
+
+<h1>CommentLens 评论透镜</h1>
+
+<div class="box" style="border-color:#2f6fd0">
+  <b>怎么用：填完下面的 Key，就没有别的步骤了。</b><br><br>
+  打开 B站视频页 / 小红书笔记页，<b>照常刷</b>。<br>
+  评论滚进视野会自动分析，右上角出现彩色角标：数字是价值分，后面是有害类别。<br>
+  低价值和有害的评论会<b>自动变淡</b>，你的眼睛会自然跳过去——鼠标移上去恢复正常。<br>
+  想看判定理由就点角标。不想看就当它不存在。<br><br>
+  右下角那颗小药丸是开关（绿色=实时分析中），鼠标移上去才展开其它按钮。
+</div>
+
+<label><input type="checkbox" id="autoMode" style="width:auto;margin-right:6px">实时分析（滚到哪分析到哪，不用点按钮）</label>
+<div class="hint">关掉后就只在你点「分析整页」时才跑。</div>
+
+<label><input type="checkbox" id="fadeBad" style="width:auto;margin-right:6px">低价值/有害评论自动变淡</label>
+<div class="hint">L2 以上有害内容和「可跳过」的评论会降低不透明度，鼠标悬停恢复。</div>
+
+<label>用哪个模型服务</label>
+<select id="preset">
+  <option value="">— 选一个预设，会自动填好下面三项 —</option>
+  <option value="openrouter">OpenRouter（一个 Key 通所有模型，含 Claude）</option>
+  <option value="deepseek">DeepSeek（便宜，中文强，约 ¥2/百万字，推荐入门）</option>
+  <option value="glm-free">智谱 GLM-4-Flash（免费额度，零成本试水）</option>
+  <option value="qwen">阿里通义千问 qwen-plus（有免费额度）</option>
+  <option value="kimi">月之暗面 Kimi</option>
+  <option value="ollama">本地 Ollama（完全免费，数据不出本机，需自己装）</option>
+  <option value="anthropic">Anthropic Claude（判断最准，需充值美元）</option>
+  <option value="custom">自定义</option>
+</select>
+<div class="hint" id="presetHint">订阅（Claude Plus / ChatGPT Plus）不提供 API，这里必须填服务商的 API Key。</div>
+
+<label>接口类型</label>
+<select id="provider">
+  <option value="openai">OpenAI 兼容（DeepSeek / 智谱 / 通义 / Kimi / Ollama 都选这个）</option>
+  <option value="anthropic">Anthropic 原生</option>
+</select>
+
+<label>Base URL<span class="hint" style="display:inline"> —— Anthropic 原生模式留空即可</span></label>
+<input id="baseUrl" placeholder="https://api.deepseek.com/v1">
+
+<label>API Key</label>
+<input id="apiKey" type="password" placeholder="本地 Ollama 可留空">
+<div class="hint">只保存在本机浏览器，只发给你上面填的那个地址。<b>评论正文会作为分析输入发送过去</b>——介意的话用本地 Ollama。</div>
+
+<label>模型名</label>
+<input id="model" placeholder="deepseek-chat">
+<div class="hint">有害内容判定的误报率直接决定这工具可不可信。模型越弱，误报越多——先用便宜的跑，觉得判得不准再换。</div>
+
+<label>批量分析 effort</label>
+<select id="effortBatch">
+  <option value="low">low（快、省，适合刷评论区）</option>
+  <option value="medium">medium</option>
+  <option value="high">high（判得更细，慢且贵）</option>
+</select>
+
+<label>账号判定 effort</label>
+<select id="effortDeep">
+  <option value="high">high（默认）</option>
+  <option value="xhigh">xhigh</option>
+  <option value="medium">medium</option>
+</select>
+
+<label>本月预算上限（美元，0 = 不限）</label>
+<input id="monthlyBudgetUsd" type="number" step="0.5" min="0">
+
+<button id="save">保存</button>
+<span id="saved" style="margin-left:10px;color:#2e9e5b"></span>
+
+<div class="box" id="usage"></div>
+
+<script src="options.js"></script>

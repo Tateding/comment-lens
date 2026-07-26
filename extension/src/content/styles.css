@@ -1,0 +1,105 @@
+#cl-root, #cl-root * { box-sizing: border-box; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+
+#cl-root {
+  position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
+  --cl-bg: #ffffff; --cl-fg: #1b1b1b; --cl-mut: #6b6b6b; --cl-line: #e3e3e3;
+  --cl-good: #2e9e5b; --cl-mid: #d8a800; --cl-bad: #cf4b3c; --cl-harm: #b02a1f;
+}
+@media (prefers-color-scheme: dark) {
+  #cl-root { --cl-bg: #1e1f22; --cl-fg: #ececec; --cl-mut: #9a9a9a; --cl-line: #35363a; }
+}
+
+#cl-root .cl-on { pointer-events: auto; }
+
+/* 角标 */
+.cl-badge {
+  position: absolute; pointer-events: auto; cursor: pointer;
+  display: flex; align-items: center; gap: 4px;
+  height: 20px; padding: 0 7px; border-radius: 10px;
+  font-size: 11px; font-weight: 600; line-height: 1; color: #fff;
+  background: #999; box-shadow: 0 1px 4px rgba(0,0,0,.25); white-space: nowrap;
+  transition: transform .12s;
+}
+.cl-badge:hover { transform: scale(1.08); }
+.cl-badge.s-pending { background: #b9b9b9; }
+.cl-badge.s-err { background: #8a8a8a; }
+.cl-badge .cl-harm-tag { background: rgba(0,0,0,.28); border-radius: 6px; padding: 1px 5px; font-weight: 700; }
+.cl-badge .cl-mini {
+  border: none; border-left: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.18);
+  color: #fff; margin: 0 -5px 0 2px; padding: 2px 5px; border-radius: 7px;
+  font-size: 11px; font-weight: 700; cursor: pointer; line-height: 1;
+}
+.cl-badge .cl-mini:hover { background: rgba(0,0,0,.32); }
+
+/* 控制条：平时只是一颗小药丸，鼠标移上去才展开 */
+.cl-bar {
+  position: fixed; right: 14px; bottom: 14px; pointer-events: auto;
+  display: flex; flex-direction: column; gap: 5px; align-items: flex-end;
+  opacity: .55; transition: opacity .15s;
+}
+.cl-bar:hover { opacity: 1; }
+.cl-bar button {
+  border: 1px solid var(--cl-line); background: var(--cl-bg); color: var(--cl-fg);
+  border-radius: 8px; padding: 6px 11px; font-size: 12px; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,.14);
+}
+.cl-bar button:hover { border-color: var(--cl-mut); }
+.cl-bar .cl-toggle { font-weight: 600; }
+.cl-bar .cl-toggle.on { background: #2e9e5b; color: #fff; border-color: #2e9e5b; }
+.cl-bar .cl-tools { display: none; flex-direction: column; gap: 5px; align-items: flex-end; }
+.cl-bar:hover .cl-tools { display: flex; }
+.cl-bar .cl-status {
+  font-size: 11px; color: var(--cl-mut); background: var(--cl-bg);
+  border: 1px solid var(--cl-line); border-radius: 6px; padding: 3px 8px; max-width: 280px;
+}
+.cl-bar .cl-status.err { color: #fff; background: #cf4b3c; border-color: #cf4b3c; }
+
+/* 自动淡化：低价值和有害评论主动退到背景里，鼠标移上去恢复。
+ * 实际淡化效果由 ui.js 的 markAnchor() 用内联样式 + !important 直接设置，不用这里的 class ——
+ * 实测过 B站的 Web Component 评论节点上，CSS class 规则的优先级会被吃掉，
+ * computedStyle 测出来跟没生效一样；内联样式是浏览器里能拿到的最高优先级，不赌层叠顺序。 */
+
+/* 卡片 / 面板 */
+.cl-card, .cl-panel {
+  position: fixed; pointer-events: auto; background: var(--cl-bg); color: var(--cl-fg);
+  border: 1px solid var(--cl-line); border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.22); font-size: 13px; line-height: 1.6;
+  max-height: 78vh; overflow: auto;
+}
+.cl-card { width: 380px; padding: 14px; }
+.cl-panel { top: 0; right: 0; bottom: 0; width: 400px; border-radius: 0; padding: 16px; }
+
+.cl-card h4, .cl-panel h4 { margin: 0 0 8px; font-size: 14px; }
+.cl-close { float: right; cursor: pointer; color: var(--cl-mut); border: none; background: none; font-size: 16px; }
+
+.cl-dim { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+.cl-dim .k { width: 72px; color: var(--cl-mut); flex: none; font-size: 12px; }
+.cl-dim .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--cl-line); overflow: hidden; }
+.cl-dim .bar i { display: block; height: 100%; background: #2f6fd0; }
+.cl-dim .v { width: 28px; text-align: right; font-variant-numeric: tabular-nums; font-size: 12px; }
+
+.cl-harm { border-left: 3px solid var(--cl-harm); padding: 7px 10px; margin: 8px 0; background: rgba(176,42,31,.07); border-radius: 0 8px 8px 0; }
+.cl-harm .hd { font-weight: 700; }
+.cl-harm .ev { color: var(--cl-mut); font-size: 12px; margin-top: 3px; }
+.cl-harm .ev q { color: var(--cl-fg); }
+
+.cl-tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 8px; background: var(--cl-line); color: var(--cl-fg); margin: 0 4px 4px 0; }
+.cl-muted { color: var(--cl-mut); font-size: 12px; }
+.cl-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.cl-actions button { font-size: 12px; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--cl-line); background: transparent; color: var(--cl-fg); cursor: pointer; }
+.cl-actions button:hover { border-color: var(--cl-mut); }
+
+.cl-note { font-size: 11px; color: var(--cl-mut); border-top: 1px dashed var(--cl-line); margin-top: 10px; padding-top: 8px; }
+.cl-explain { margin: 8px 0; padding: 8px 10px; border-radius: 8px; background: rgba(47,111,208,.10); }
+
+/* 主贴判定卡：右上角，优先级最高 */
+.cl-post { top: 70px; right: 16px; width: 400px; border-width: 2px; border-color: #2f6fd0; }
+.cl-post .cl-cov { font-size: 11px; color: var(--cl-mut); background: rgba(127,127,127,.12); border-radius: 5px; padding: 3px 7px; display: inline-block; }
+.cl-post .cl-sec { margin-top: 10px; }
+.cl-post .cl-sec ul { margin: 4px 0 0; padding-left: 18px; }
+.cl-post .cl-sec li { margin: 3px 0; font-size: 12.5px; }
+.cl-post .cl-sec li.miss { color: #cf4b3c; }
+.cl-post .cl-sec li.q { color: var(--cl-fg); }
+.cl-row { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--cl-line); }
+.cl-row:last-child { border-bottom: none; }
+.cl-quote { font-size: 12px; color: var(--cl-mut); background: rgba(127,127,127,.09); padding: 6px 8px; border-radius: 6px; margin: 4px 0; }

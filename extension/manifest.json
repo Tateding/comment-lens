@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "CommentLens 评论透镜",
+  "version": "0.1.0",
+  "description": "在 B站/小红书 就地识别歧视、煽动对立、反串、反智、框架带偏、空洞内容，以及水军与有害账号。",
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://api.anthropic.com/*",
+    "https://openrouter.ai/*",
+    "https://api.deepseek.com/*",
+    "https://open.bigmodel.cn/*",
+    "https://dashscope.aliyuncs.com/*",
+    "https://api.moonshot.cn/*",
+    "https://ark.cn-beijing.volces.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "https://*.bilibili.com/*",
+    "https://space.bilibili.com/*",
+    "https://*.xiaohongshu.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/sw.js",
+    "type": "module"
+  },
+  "options_page": "src/options/options.html",
+  "action": { "default_title": "CommentLens（Alt+L 开关）" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bilibili.com/video/*",
+        "https://www.bilibili.com/list/*"
+      ],
+      "js": ["src/page/bilibili-hook.js"],
+      "run_at": "document_start",
+      "all_frames": false,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.bilibili.com/video/*",
+        "https://www.bilibili.com/list/*",
+        "https://www.xiaohongshu.com/explore/*",
+        "https://www.xiaohongshu.com/discovery/*",
+        "https://space.bilibili.com/*",
+        "https://www.xiaohongshu.com/user/profile/*"
+      ],
+      "js": [
+        "src/core/taxonomy.js",
+        "src/core/rules.js",
+        "src/core/schema.js",
+        "src/adapters/base.js",
+        "src/adapters/bilibili.js",
+        "src/adapters/xiaohongshu.js",
+        "src/adapters/profiles.js",
+        "src/content/ui.js",
+        "src/content/index.js"
+      ],
+      "css": ["src/content/styles.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
